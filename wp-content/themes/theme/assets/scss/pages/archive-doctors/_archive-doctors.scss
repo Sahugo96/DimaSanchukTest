@@ -1,0 +1,30 @@
+.archive-doctors {
+  padding-top: vw(20px, $mobile);
+  @media (min-width: $tab) {
+    padding-top: vw(30px, $tablet);
+  }
+  @media (min-width: $desk) {
+    padding-top: vw(30px, $desktop);
+  }
+
+
+  &__cards {
+    display: grid;
+    grid-gap: vw(10px, $mobile);
+    margin-bottom: vw(32px, $mobile);
+    @media (min-width: $tab) {
+      grid-gap: vw(20px, $tablet);
+      margin-bottom: vw(40px, $tablet);
+    }
+    @media (min-width: $desk) {
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: vw(36px, $desktop) vw(20px, $desktop);
+      margin-bottom: vw(48px, $desktop);
+    }
+
+  }
+
+  .wpc-edit-filter-set {
+    display: none;
+  }
+}

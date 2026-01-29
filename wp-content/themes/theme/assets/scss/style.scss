@@ -1,0 +1,18 @@
+@import './common/fonts';
+@import './common/vars';
+@import './functions';
+@import './common/nullstyle';
+@import './common/mixins';
+@import './common/general';
+
+@import './common/header';
+@import './common/footer';
+
+
+//Модули
+
+
+
+@import './pages/single-doctors/single-doctors';
+
+@import './pages/archive-doctors/archive-doctors';

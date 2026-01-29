@@ -1,0 +1,178 @@
+.footer {
+  padding: vw(30px, $mobile) 0 vw(40px, $mobile);
+  background-color: var(--brown-color);
+  @media (min-width: $tab) {
+    padding: vw(40px, $tablet) 0;
+  }
+  @media (min-width: $desk) {
+    padding: vw(60px, $desktop) 0 vw(24px, $desktop);
+  }
+  &__top {
+    display: flex;
+    flex-direction: column;
+    grid-gap: vw(40px, $mobile);
+    margin-bottom: vw(38px, $mobile);
+    @media (min-width: $tab) {
+      grid-gap: vw(50px, $tablet);
+      margin-bottom: vw(60px, $tablet);
+    }
+    @media (min-width: $desk) {
+      flex-direction: row;
+      justify-content: space-between;
+      grid-gap: vw(50px, $desktop);
+      margin-bottom: vw(40px, $desktop);
+    }
+  }
+  &__top-left {
+    display: flex;
+    flex-direction: column;
+    grid-gap: vw(24px, $mobile);
+    @media (min-width: $tab) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      grid-gap: vw(24px, $tablet);
+    }
+    @media (min-width: $desk) {
+      flex-direction: column;
+      align-items: flex-start;
+      grid-gap: vw(40px, $desktop);
+    }
+  }
+  &__logo {
+    width: 100%;
+    max-width: vw(181px, $mobile);
+    height: vw(68px, $mobile);
+
+    @media (min-width: $tab) {
+      max-width: vw(181px, $tablet);
+      height: vw(68px, $tablet);
+    }
+    @media (min-width: $desk) {
+      max-width: vw(181px, $desktop);
+      height: vw(68px, $desktop);
+    }
+  }
+  &__menu {
+    &-list {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      grid-gap: vw(20px, $mobile) vw(15px, $mobile);
+
+      @media (min-width: $tab) {
+        max-width: vw(361px, $tablet);
+        grid-gap: vw(30px, $tablet) vw(60px, $tablet);
+      }
+      @media (min-width: $desk) {
+        max-width: vw(480px, $desktop);
+        grid-gap: vw(40px, $desktop) vw(170px, $desktop);
+      }
+
+      .menu-item {
+        width: 100%;
+        max-width: vw(165px, $mobile);
+        @media (min-width: $tab) {
+          max-width: vw(150px, $tablet);
+        }
+        @media (min-width: $desk) {
+          max-width: vw(150px, $desktop);
+        }
+
+        a {
+          display: block;
+          width: 100%;
+          max-width: vw(165px, $mobile);
+          font-family: $Involve;
+          font-size: vw(18px, $mobile);
+          font-weight: 500;
+          line-height: 1.4;
+          color: var(--white-color);
+          transition: all .3s;
+          @media (min-width: $tab) {
+            max-width: vw(151px, $tablet);
+            font-size: vw(18px, $tablet);
+          }
+          @media (min-width: $desk) {
+            font-size: vw(18px, $desktop);
+          }
+          @media (any-hover: hover) {
+            &:hover {
+              color: var(--gold-color);
+            }
+          }
+        }
+      }
+    }
+  }
+  &__top-right {
+    
+    @media (min-width: $desk) {
+      max-width: vw(587px, $desktop);
+    }
+  }
+  &__top-right-title {
+    font-family: $Involve;
+    font-size: vw(20px, $mobile);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--white-color);
+    margin-bottom: vw(15px, $mobile);
+    @media (min-width: $tab) {
+      font-size: vw(24px, $tablet);
+      margin-bottom: vw(22px, $tablet);
+    }
+    @media (min-width: $desk) {
+      font-size: vw(24px, $desktop);
+      margin-bottom: vw(22px, $desktop);
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    grid-gap: vw(28px, $mobile);
+    @media (min-width: $tab) {
+      flex-direction: row;
+      justify-content: space-between;
+      grid-gap: vw(50px, $tablet);
+    }
+    @media (min-width: $desk) {
+      grid-gap: vw(50px, $desktop);
+    }
+  }
+  &__copyrite {
+    font-family: $Involve;
+    font-size: vw(12px, $mobile);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--white-color);
+    @media (min-width: $tab) {
+      font-size: vw(16px, $tablet);
+    }
+    @media (min-width: $desk) {
+      font-size: vw(16px, $desktop);
+    }
+  }
+
+  &__policy {
+    font-family: $Involve;
+    font-size: vw(14px, $mobile);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--white-color);
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      font-size: vw(18px, $tablet);
+    }
+    @media (min-width: $desk) {
+      font-size: vw(18px, $desktop);
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        color: var(--gold-color);
+      }
+    }
+  }
+}

@@ -1,0 +1,496 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  animation: loadPage 0.15s ease forwards;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+body {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: $desk) {
+    &::-webkit-scrollbar {
+      display: block;
+      width: vw(4px, $desktop);
+      display: none;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: var(--secondary-color);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--text-color);
+
+      &:hover {
+        background: var(--primary-color);
+      }
+    }
+  }
+}
+
+.lock {
+  overflow: hidden;
+}
+
+.wrapper {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.main {
+  flex: 1 1 auto;
+}
+
+.logo {
+  position: relative;
+  overflow: hidden;
+
+  &__img {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.section {
+  padding-top: vw(70px, $mobile);
+  margin-bottom: vw(10px, $mobile);
+  @media (min-width: $tab) {
+    padding-top: vw(90px, $tablet);
+    margin-bottom: vw(30px, $tablet);
+  }
+  @media (min-width: $desk) {
+    padding-top: vw(90px, $desktop);
+    margin-bottom: vw(85px, $desktop);
+  }
+  &.banner {
+    padding-top: 0;
+    margin-bottom: vw(10px, $mobile);
+    @media (min-width: $tab) {
+      margin-bottom: vw(30px, $tablet);
+    }
+    @media (min-width: $desk) {
+      margin-bottom: vw(85px, $desktop);
+    }
+  }
+  &:last-child {
+    margin-bottom: vw(80px, $mobile);
+    @media (min-width: $tab) {
+      margin-bottom: vw(120px, $tablet);
+    }
+    @media (min-width: $desk) {
+      margin-bottom: vw(175px, $desktop);
+    }
+  }
+}
+
+.section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: vw(30px, $mobile);
+  @media (min-width: $tab) {
+    margin-bottom: vw(40px, $tablet);
+  }
+  @media (min-width: $desk) {
+    margin-bottom: vw(60px, $desktop);
+  }
+}
+
+.container {
+  max-width: vw(375px, $mobile);
+  margin: 0 auto;
+  padding: 0 vw(15px, $mobile);
+  width: 100%;
+
+  @media (min-width: $tab) {
+    max-width: vw(768px, $tablet);
+    padding: 0 vw(30px, $tablet);
+  }
+
+  @media (min-width: $desk) {
+    max-width: vw(1800px, $desktop);
+    padding: 0 vw(20px, $desktop);
+  }
+}
+
+.default-btn {
+  position: relative;
+  overflow: hidden;
+
+  text-wrap: nowrap;
+  height: vw(48px, $mobile);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-gap: vw(10px, $mobile);
+  padding-left: vw(10px, $mobile);
+  background-color: var(--brown-color);
+  border: 1px solid var(--gray-color);
+  border-radius: vw(5px, $mobile);
+  transition: all 0.3s;
+  @media (min-width: $tab) {
+    height: vw(60px, $tablet);
+    grid-gap: vw(15px, $tablet);
+    padding-left: vw(15px, $tablet);
+    border-radius: vw(5px, $tablet);
+  }
+  @media (min-width: $desk) {
+    height: vw(60px, $desktop);
+    grid-gap: vw(15px, $desktop);
+    padding-left: vw(15px, $desktop);
+    border-radius: vw(5px, $desktop);
+  }
+  span {
+    margin: 0 auto;
+    font-family: $Involve;
+    font-size: vw(16px, $mobile);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--white-color);
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      font-size: vw(18px, $tablet);
+    }
+    @media (min-width: $desk) {
+      font-size: vw(18px, $desktop);
+    }
+  }
+  &::before {
+    content: "";
+    width: 1px;
+    height: 120%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: vw(60px, $mobile);
+    background-color: var(--gray-color);
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      right: vw(60px, $tablet);
+    }
+    @media (min-width: $desk) {
+      right: vw(60px, $desktop);
+    }
+  }
+  svg {
+    position: relative;
+    height: vw(60px, $mobile);
+    padding: vw(25px, $mobile) vw(4px, $mobile);
+    width: auto;
+    aspect-ratio: 1/1;
+    stroke: var(--gold-color);
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      height: vw(60px, $tablet);
+      padding: vw(24px, $tablet) vw(4px, $tablet);
+    }
+    @media (min-width: $desk) {
+      height: vw(60px, $desktop);
+      padding: vw(24px, $desktop) vw(4px, $desktop);
+    }
+    path {
+      transform: translateX(0%) scale(0, 1);
+      transition: all 0.3s;
+      &:first-child {
+        transform: translateX(-60%);
+      }
+      &:last-child {
+        transform: translateX(60%);
+      }
+    }
+  }
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: var(--gold-color);
+      border-color: var(--white-color);
+      &::before {
+        background-color: var(--brown-color);
+      }
+      svg {
+        stroke: var(--white-color);
+        path {
+          transform: translateX(10%) scaleX(1);
+          &:first-child {
+            transform: translateX(-90%) scaleX(1);
+          }
+          &:last-child {
+            transform: translateX(110%) scaleX(1);
+          }
+        }
+      }
+    }
+  }
+  &--white {
+    background-color: transparent;
+    border: 1px solid var(--text-second-color);
+    span {
+      color: var(--text-second-color);
+    }
+    &::before {
+      background-color: var(--text-second-color);
+    }
+    svg {
+      stroke: var(--gold-color);
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--gold-color);
+        border-color: var(--white-color);
+        &::before {
+          background-color: var(--brown-color);
+        }
+        svg {
+          stroke: var(--brown-color);
+        }
+      }
+    }
+  }
+}
+
+.arrows {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  grid-gap: vw(10px, $mobile);
+  @media (min-width: $tab) {
+    grid-gap: vw(12px, $tablet);
+  }
+  @media (min-width: $desk) {
+    grid-gap: vw(12px, $desktop);
+  }
+  &__arrow {
+    cursor: pointer;
+    position: static;
+    overflow: hidden;
+    height: vw(48px, $mobile);
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--gray-color);
+    background-color: var(--bg-color);
+    border-radius: vw(5px, $mobile);
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      height: vw(60px, $tablet);
+      grid-gap: vw(15px, $tablet);
+      border-radius: vw(5px, $tablet);
+    }
+    @media (min-width: $desk) {
+      height: vw(60px, $desktop);
+      grid-gap: vw(15px, $desktop);
+      border-radius: vw(5px, $desktop);
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: var(--gold-color);
+        border-color: var(--white-color);
+        &::before {
+          background-color: var(--brown-color);
+        }
+        svg {
+          stroke: var(--white-color);
+          path {
+            transform: translateX(10%) scaleX(1);
+            &:first-child {
+              transform: translateX(-90%) scaleX(1);
+            }
+            &:last-child {
+              transform: translateX(110%) scaleX(1);
+            }
+          }
+        }
+      }
+    }
+    &--prev {
+      transform: rotate(-180deg);
+    }
+  }
+  svg {
+    position: relative;
+    height: vw(60px, $mobile);
+    padding: vw(25px, $mobile) vw(4px, $mobile);
+    width: auto;
+    aspect-ratio: 1/1;
+    stroke: var(--gold-color);
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      height: vw(60px, $tablet);
+      padding: vw(24px, $tablet) vw(4px, $tablet);
+    }
+    @media (min-width: $desk) {
+      height: vw(60px, $desktop);
+      padding: vw(24px, $desktop) vw(4px, $desktop);
+    }
+    path {
+      transform: translateX(0%) scale(0, 1);
+      transition: all 0.3s;
+      &:first-child {
+        transform: translateX(-60%);
+      }
+      &:last-child {
+        transform: translateX(60%);
+      }
+    }
+  }
+}
+
+.video {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(#000000, 0.4);
+    z-index: 2;
+  }
+  &__iframe,
+  &__img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+  }
+  &__iframe {
+    opacity: 0;
+    pointer-events: none;
+  }
+  &.active {
+    .video__img {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .video__iframe {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .video__btn {
+      display: none;
+    }
+    &::before {
+      display: none;
+    }
+  }
+  &__btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: vw(60px, $mobile);
+    height: auto;
+    aspect-ratio: 1/1;
+    z-index: 4;
+    fill: transparent;
+    transition: all 0.3s;
+    @media (min-width: $tab) {
+      width: vw(90px, $tablet);
+    }
+    @media (min-width: $desk) {
+      width: vw(90px, $desktop);
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        fill: var(--gold-color);
+      }
+    }
+  }
+}
+
+.h1 {
+  font-family: $Involve;
+  font-size: vw(30px, $mobile);
+  font-weight: 500;
+  line-height: 1;
+  @media (min-width: $tab) {
+    font-size: vw(60px, $tablet);
+    line-height: 1.1;
+  }
+  @media (min-width: $desk) {
+    font-size: vw(70px, $desktop);
+  }
+}
+.h2 {
+  font-family: $Involve;
+  font-size: vw(30px, $mobile);
+  font-weight: 500;
+  line-height: 1;
+  @media (min-width: $tab) {
+    font-size: vw(52px, $tablet);
+    line-height: 1.1;
+  }
+  @media (min-width: $desk) {
+    font-size: vw(60px, $desktop);
+  }
+}
+.h3 {
+  font-family: $Involve;
+  font-size: vw(26px, $mobile);
+  font-weight: 400;
+  line-height: 1;
+  @media (min-width: $tab) {
+    font-size: vw(40px, $tablet);
+    line-height: 1.1;
+  }
+  @media (min-width: $desk) {
+    font-size: vw(44px, $desktop);
+  }
+}
+
+.t1 {
+  font-family: $Involve;
+  font-size: vw(18px, $mobile);
+  font-weight: 400;
+  line-height: 1.2;
+  @media (min-width: $tab) {
+    font-size: vw(24px, $tablet);
+  }
+  @media (min-width: $desk) {
+    font-size: vw(28px, $desktop);
+    line-height: 1.4;
+  }
+}
+.t3 {
+  font-family: $Involve;
+  font-size: vw(14px, $mobile);
+  font-weight: 400;
+  line-height: 1.5;
+  @media (min-width: $tab) {
+    font-size: vw(20px, $tablet);
+  }
+  @media (min-width: $desk) {
+    font-size: vw(20px, $desktop);
+  }
+}
+
+@keyframes loadPage {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
